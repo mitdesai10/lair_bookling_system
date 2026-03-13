@@ -1,152 +1,354 @@
 /* ═══════════════════════════════════════════════════════════════
-   FRESHEN — App Logic
+   LAIR — App Logic
    ═══════════════════════════════════════════════════════════════ */
 
-// ── Venue data ──────────────────────────────────────────────────────────────
+// ── Venue data (services from thelairman.com) ────────────────────────────────
 const VENUES = [
   {
-    id: 1, name: "Glow Studio", address: "14 Regent Street, London",
-    rating: 4.9, reviews: 312, price: "From £25",
-    tags: ["Hair", "Nails", "Blowout"],
-    category: ["hair", "nails"],
-    emoji: "💇‍♀️", color: "#191919",
+    id: 1,
+    name: "Hair",
+    address: "Unit 318, Ground Floor, Satyam, Linking Road, Khar (W), Mumbai, 400052",
+    rating: 4.9, reviews: 847,
+    price: "From ₹550",
+    tags: ["Haircut 007", "Timeless Haircut", "Head Shave", "Grey Blending"],
+    category: ["hair"],
+    img: "https://thelairman.com/wp-content/uploads/2025/04/Haircut-007-min.webp",
     services: {
       "Hair": [
-        { name: "Women's Haircut", duration: "45 min", price: "£45" },
-        { name: "Blowout & Style", duration: "30 min", price: "£30" },
-        { name: "Colour & Highlights", duration: "2 hr", price: "£95" },
-        { name: "Brazilian Blowout", duration: "1.5 hr", price: "£120" },
-      ],
-      "Nails": [
-        { name: "Gel Manicure", duration: "50 min", price: "£35" },
-        { name: "Classic Pedicure", duration: "45 min", price: "£28" },
-        { name: "Nail Art (per nail)", duration: "15 min", price: "£8" },
+        { name: "Haircut 007",          duration: "45 min", price: "₹1,350", desc: "Deep conditioning + relaxing barber head massage." },
+        { name: "The Timeless Haircut", duration: "30 min", price: "₹950",   desc: "Personality-focused classic styling." },
+        { name: "Head Shave",           duration: "30 min", price: "₹950",   desc: "Clean pate styling." },
+        { name: "Good Hair Day",        duration: "30 min", price: "₹550",   desc: "Wash and style." },
+        { name: "Grey Blending",        duration: "60 min", price: "₹1,400", desc: "Seamless grey treatment." },
       ],
     }
   },
   {
-    id: 2, name: "Zen Wellness Spa", address: "88 Carnaby Street, London",
-    rating: 4.8, reviews: 194, price: "From £50",
-    tags: ["Massage", "Facial", "Relaxation"],
-    category: ["massage", "spa", "facial"],
-    emoji: "🧖‍♀️", color: "#8b5cf6",
+    id: 2,
+    name: "Beard",
+    address: "Unit 318, Ground Floor, Satyam, Linking Road, Khar (W), Mumbai, 400052",
+    rating: 4.9, reviews: 621,
+    price: "From ₹550",
+    tags: ["Beard Styling", "Beard Trim", "Clean Shave", "Grey Blending"],
+    category: ["beard"],
+    img: "https://thelairman.com/wp-content/uploads/2025/04/Beard-Styling-min.webp",
     services: {
-      "Massage": [
-        { name: "Swedish Full Body", duration: "60 min", price: "£70" },
-        { name: "Deep Tissue", duration: "60 min", price: "£80" },
-        { name: "Hot Stone Massage", duration: "75 min", price: "£90" },
-      ],
-      "Facials": [
-        { name: "Hydrating Facial", duration: "50 min", price: "£65" },
-        { name: "Anti-Ageing Facial", duration: "60 min", price: "£85" },
-        { name: "Express Glow Facial", duration: "30 min", price: "£50" },
+      "Beard": [
+        { name: "Beard Styling",       duration: "30 min", price: "₹1,050", desc: "Full beard and skin nourishment." },
+        { name: "Beard Trim",          duration: "20 min", price: "₹550",   desc: "Basic maintenance." },
+        { name: "All Out Clean Shave", duration: "40 min", price: "₹950",   desc: "Hot towels, straight razor and premium products." },
+        { name: "Beard Grey Blending", duration: "30 min", price: "₹900",   desc: "Natural grey coverage treatment." },
+        { name: "T-20 Clean Shave",    duration: "20 min", price: "₹800",   desc: "Quick luxury shave." },
       ],
     }
   },
   {
-    id: 3, name: "The Brow Bar", address: "23 Oxford Street, London",
-    rating: 4.7, reviews: 521, price: "From £12",
-    tags: ["Brows", "Lashes", "Waxing"],
-    category: ["facial"],
-    emoji: "💆‍♀️", color: "#f59e0b",
+    id: 3,
+    name: "Skin",
+    address: "Unit 318, Ground Floor, Satyam, Linking Road, Khar (W), Mumbai, 400052",
+    rating: 4.8, reviews: 412,
+    price: "From ₹1,800",
+    tags: ["Balancing Facial", "Hydrating Facial", "Deep Pore", "Clean Up"],
+    category: ["skin"],
+    img: "https://thelairman.com/wp-content/uploads/2025/04/Hydrating-Facial-min.webp",
     services: {
-      "Brows & Lashes": [
-        { name: "Brow Shaping (Wax)", duration: "20 min", price: "£18" },
-        { name: "Brow Tint", duration: "15 min", price: "£12" },
-        { name: "Lash Lift & Tint", duration: "45 min", price: "£55" },
-        { name: "Classic Lash Extensions", duration: "90 min", price: "£75" },
-      ],
-      "Waxing": [
-        { name: "Half Leg Wax", duration: "25 min", price: "£22" },
-        { name: "Full Leg Wax", duration: "40 min", price: "£38" },
-        { name: "Underarm Wax", duration: "15 min", price: "£15" },
+      "Skin": [
+        { name: "Balancing Facial",  duration: "60 min", price: "₹4,000", desc: "Tea tree oil treatment to restore oil balance." },
+        { name: "Hydrating Facial",  duration: "60 min", price: "₹2,800", desc: "Vitamin C moisturizing therapy." },
+        { name: "Deep Pore Facial",  duration: "60 min", price: "₹2,300", desc: "Purifying and clarifying treatment." },
+        { name: "Clean Up",          duration: "30 min", price: "₹1,800", desc: "Deep cleansing service." },
       ],
     }
   },
   {
-    id: 4, name: "Sharp & Clean Barbershop", address: "7 Brick Lane, London",
-    rating: 4.9, reviews: 408, price: "From £18",
-    tags: ["Barber", "Haircut", "Beard"],
-    category: ["hair"],
-    emoji: "💈", color: "#ef4444",
-    services: {
-      "Barbering": [
-        { name: "Classic Haircut", duration: "30 min", price: "£22" },
-        { name: "Haircut + Beard Trim", duration: "45 min", price: "£32" },
-        { name: "Hot Towel Shave", duration: "30 min", price: "£28" },
-        { name: "Kids Haircut (under 12)", duration: "20 min", price: "£18" },
-      ],
-    }
-  },
-  {
-    id: 5, name: "Petal Nail Studio", address: "55 Kings Road, London",
-    rating: 4.6, reviews: 289, price: "From £20",
-    tags: ["Nails", "Gel", "Nail Art"],
+    id: 4,
+    name: "Nails",
+    address: "Unit 318, Ground Floor, Satyam, Linking Road, Khar (W), Mumbai, 400052",
+    rating: 4.8, reviews: 389,
+    price: "From ₹500",
+    tags: ["Nail Nirvana", "Toe Detailing", "Nail Detailing", "Nailed It"],
     category: ["nails"],
-    emoji: "💅", color: "#ec4899",
+    img: "https://thelairman.com/wp-content/uploads/2025/04/Toe-Detailing-min.webp",
     services: {
       "Nails": [
-        { name: "Classic Manicure", duration: "30 min", price: "£22" },
-        { name: "Gel Polish Manicure", duration: "45 min", price: "£35" },
-        { name: "BIAB Overlay", duration: "60 min", price: "£45" },
-        { name: "Luxury Spa Pedicure", duration: "60 min", price: "£50" },
-        { name: "Nail Art Design", duration: "30 min", price: "£20" },
+        { name: "Nail Nirvana",     duration: "75 min", price: "₹2,250", desc: "Hands and feet with ancillary massage." },
+        { name: "Toe Detailing",    duration: "45 min", price: "₹1,350", desc: "Complete foot care treatment." },
+        { name: "Nail Detailing",   duration: "45 min", price: "₹1,150", desc: "Comprehensive hand treatment." },
+        { name: "Nailed It",        duration: "30 min", price: "₹850",   desc: "Basic nail maintenance." },
+        { name: "Nailed It (Half)", duration: "20 min", price: "₹500",   desc: "Single hands or feet." },
       ],
     }
   },
   {
-    id: 6, name: "Serenity Day Spa", address: "12 Chelsea Harbour, London",
-    rating: 4.8, reviews: 156, price: "From £60",
-    tags: ["Spa", "Massage", "Facial", "Body"],
-    category: ["spa", "massage", "facial"],
-    emoji: "🛁", color: "#06b6d4",
+    id: 5,
+    name: "Massage",
+    address: "Unit 318, Ground Floor, Satyam, Linking Road, Khar (W), Mumbai, 400052",
+    rating: 4.9, reviews: 534,
+    price: "From ₹850",
+    tags: ["Neck-Deep-In-Trouble", "Head Massage", "Leg-end", "We Got Your Back"],
+    category: ["massage"],
+    img: "https://thelairman.com/wp-content/uploads/2025/04/Neck-Deep-in-Trouble-min.webp",
     services: {
-      "Spa Packages": [
-        { name: "Half Day Retreat (3 hr)", duration: "3 hr", price: "£150" },
-        { name: "Couples Spa Package", duration: "2 hr", price: "£220" },
-      ],
-      "Body Treatments": [
-        { name: "Body Scrub", duration: "45 min", price: "£65" },
-        { name: "Detox Body Wrap", duration: "60 min", price: "£80" },
-        { name: "Aromatherapy Massage", duration: "60 min", price: "£75" },
+      "Everyday Massages": [
+        { name: "Neck-Deep-In-Trouble",         duration: "75 min", price: "₹1,650", desc: "Back, neck and shoulder tension relief." },
+        { name: "We Got Your Back",             duration: "45 min", price: "₹1,250", desc: "Dry mid-day massage for neck, shoulder and skull." },
+        { name: "You're a Leg-end",             duration: "30 min", price: "₹1,250", desc: "Feet and calves treatment." },
+        { name: "Start Off On The Right Foot",  duration: "30 min", price: "₹1,050", desc: "Foot reflexology combined with massage." },
+        { name: "Barber Head Massage",          duration: "30 min", price: "₹850",   desc: "Tension and muscle relaxation." },
       ],
     }
   },
   {
-    id: 7, name: "Glam Lashes & Beauty", address: "33 Notting Hill Gate, London",
-    rating: 4.7, reviews: 374, price: "From £30",
-    tags: ["Lashes", "Brows", "Makeup"],
-    category: ["facial"],
-    emoji: "✨", color: "#a855f7",
+    id: 6,
+    name: "Deep Treatments",
+    address: "Unit 318, Ground Floor, Satyam, Linking Road, Khar (W), Mumbai, 400052",
+    rating: 4.8, reviews: 276,
+    price: "From ₹1,000",
+    tags: ["Cysteine", "Keratin", "Hair Spa", "Blackhead Massacre"],
+    category: ["deep"],
+    img: "https://thelairman.com/wp-content/uploads/2025/04/All-Out-Clean-Shave-min.webp",
     services: {
-      "Lashes": [
-        { name: "Classic Set", duration: "90 min", price: "£55" },
-        { name: "Hybrid Set", duration: "2 hr", price: "£70" },
-        { name: "Volume Set", duration: "2.5 hr", price: "£85" },
-        { name: "Lash Removal", duration: "20 min", price: "£15" },
-      ],
-      "Makeup": [
-        { name: "Bridal Makeup", duration: "2 hr", price: "£120" },
-        { name: "Party Makeup", duration: "60 min", price: "£65" },
+      "Deep Treatments": [
+        { name: "Hair and Skin Spa",         duration: "60 min",  price: "₹3,450", desc: "Exclusive hydration and renewal service." },
+        { name: "Cysteine",                  duration: "120 min", price: "₹5,900", desc: "Frizz reduction lasting weeks to months." },
+        { name: "Keratin",                   duration: "60 min",  price: "₹3,500", desc: "Hair strengthening and fortification." },
+        { name: "Dry Scalp Treatment",       duration: "35 min",  price: "₹1,750", desc: "Dandruff solution lasting 2–3 months." },
+        { name: "Hair Spa",                  duration: "30 min",  price: "₹1,000", desc: "Protein treatment for shine and reduced frizz." },
+        { name: "Blackhead (Soft-)Massacre", duration: "30 min",  price: "₹1,650", desc: "T-zone blackhead and whitehead removal." },
       ],
     }
   },
   {
-    id: 8, name: "Ink & Needle Studio", address: "65 Shoreditch High St, London",
-    rating: 4.8, reviews: 241, price: "From £50",
-    tags: ["Tattoo", "Piercing", "Art"],
-    category: ["all"],
-    emoji: "🎨", color: "#1a1a2e",
+    id: 7,
+    name: "Quick Fixes",
+    address: "Unit 318, Ground Floor, Satyam, Linking Road, Khar (W), Mumbai, 400052",
+    rating: 4.7, reviews: 198,
+    price: "From ₹350",
+    tags: ["Nose Wax", "Eyebrow Threading"],
+    category: ["quick"],
+    img: "https://thelairman.com/wp-content/uploads/2025/04/Haircut-007-min.webp",
     services: {
-      "Tattoo": [
-        { name: "Small Tattoo (up to 5cm)", duration: "1 hr", price: "£80" },
-        { name: "Medium Tattoo", duration: "2 hr", price: "£150" },
-        { name: "Consultation", duration: "30 min", price: "Free" },
+      "Quick Fixes": [
+        { name: "Nose Wax",          duration: "20 min", price: "₹600", desc: "Minimal discomfort nose hair removal." },
+        { name: "Eyebrow Threading", duration: "15 min", price: "₹350", desc: "Stray hair cleanup for cleaner brows." },
       ],
-      "Piercing": [
-        { name: "Ear Piercing", duration: "15 min", price: "£30" },
-        { name: "Nose Piercing", duration: "15 min", price: "£35" },
-        { name: "Helix / Cartilage", duration: "15 min", price: "£40" },
+    }
+  },
+  {
+    id: 8,
+    name: "All Services",
+    address: "Unit 318, Ground Floor, Satyam, Linking Road, Khar (W), Mumbai, 400052",
+    rating: 4.9, reviews: 847,
+    price: "From ₹350",
+    tags: ["Hair", "Beard", "Skin", "Nails", "Massage"],
+    category: ["hair", "beard", "skin", "nails", "massage", "deep", "quick"],
+    img: "https://thelairman.com/wp-content/uploads/2025/04/Haircut-007-min.webp",
+    services: {
+      "Customer Favorites": [
+        {
+          name: "Haircut 007",
+          duration: "45 min", price: "₹1,350",
+          desc: "The only plan Mr. Bond would settle for. Deep conditioning + relaxing barber head massage."
+        },
+        {
+          name: "Beard Styling",
+          duration: "30 min", price: "₹1,050",
+          desc: "For the most well-nourished skin and the most well-groomed beard."
+        },
+        {
+          name: "All Out Clean Shave",
+          duration: "40 min", price: "₹950",
+          desc: "Hot towels, straight edge razor and the best shaving products."
+        },
+        {
+          name: "Hydrating Facial",
+          duration: "60 min", price: "₹2,800",
+          desc: "Vitamin C to boost natural glow with moisturizers for revitalized, radiant skin."
+        },
+        {
+          name: "Nail Detailing",
+          duration: "45 min", price: "₹1,150",
+          desc: "Adios to dead skin, howdy to soft hands!"
+        },
+        {
+          name: "Neck-Deep-In-Trouble",
+          duration: "75 min", price: "₹1,650",
+          desc: "Relieve back, neck, and shoulder tension — oil in, stress out."
+        },
+      ],
+      "Hair": [
+        {
+          name: "Haircut 007",
+          duration: "45 min", price: "₹1,350",
+          desc: "Full grooming with deep conditioning and barber head massage."
+        },
+        {
+          name: "The Timeless Haircut",
+          duration: "30 min", price: "₹950",
+          desc: "Personality-focused styling service for a classic look."
+        },
+        {
+          name: "Head Shave",
+          duration: "30 min", price: "₹950",
+          desc: "Clean pate styling for a sharp, polished finish."
+        },
+        {
+          name: "Good Hair Day",
+          duration: "30 min", price: "₹550",
+          desc: "Wash and style service for an effortlessly great hair day."
+        },
+        {
+          name: "Grey Blending",
+          duration: "60 min", price: "₹1,400",
+          desc: "Seamless grey hair treatment for a natural, refreshed look."
+        },
+      ],
+      "Beard": [
+        {
+          name: "Beard Styling",
+          duration: "30 min", price: "₹1,050",
+          desc: "Complete grooming emphasising skin and beard nourishment."
+        },
+        {
+          name: "Beard Trim",
+          duration: "20 min", price: "₹550",
+          desc: "Basic maintenance for shorter beard styles."
+        },
+        {
+          name: "All Out Clean Shave",
+          duration: "40 min", price: "₹950",
+          desc: "Premium hot towel shaving experience with straight razor."
+        },
+        {
+          name: "Beard Grey Blending",
+          duration: "30 min", price: "₹900",
+          desc: "Natural grey coverage treatment for a distinguished look."
+        },
+        {
+          name: "T-20 Clean Shave",
+          duration: "20 min", price: "₹800",
+          desc: "Quick luxury shave — clean and precise."
+        },
+      ],
+      "Skin": [
+        {
+          name: "Balancing Facial",
+          duration: "60 min", price: "₹4,000",
+          desc: "Tea tree oil treatment to restore oil balance for clearer skin."
+        },
+        {
+          name: "Hydrating Facial",
+          duration: "60 min", price: "₹2,800",
+          desc: "Vitamin C moisturizing therapy for dry, dull skin rejuvenation."
+        },
+        {
+          name: "Deep Pore Facial",
+          duration: "60 min", price: "₹2,300",
+          desc: "Purifying and clarifying treatment for deeply congested skin."
+        },
+        {
+          name: "Clean Up",
+          duration: "30 min", price: "₹1,800",
+          desc: "Deep cleansing service to refresh and brighten your complexion."
+        },
+      ],
+      "Nails": [
+        {
+          name: "Nail Nirvana",
+          duration: "75 min", price: "₹2,250",
+          desc: "Hands and feet treatment with ancillary massage — pure bliss."
+        },
+        {
+          name: "Toe Detailing",
+          duration: "45 min", price: "₹1,350",
+          desc: "Complete foot care treatment for smooth, healthy feet."
+        },
+        {
+          name: "Nail Detailing",
+          duration: "45 min", price: "₹1,150",
+          desc: "Comprehensive hand treatment removing dead skin."
+        },
+        {
+          name: "Nailed It",
+          duration: "30 min", price: "₹850",
+          desc: "Basic nail maintenance service for a clean, neat finish."
+        },
+        {
+          name: "Nailed It (Half)",
+          duration: "20 min", price: "₹500",
+          desc: "Single hands or feet option — quick and affordable."
+        },
+      ],
+      "Everyday Massages": [
+        {
+          name: "Neck-Deep-In-Trouble",
+          duration: "75 min", price: "₹1,650",
+          desc: "Back, neck and shoulder tension relief — oil in, stress out."
+        },
+        {
+          name: "We Got Your Back",
+          duration: "45 min", price: "₹1,250",
+          desc: "Dry mid-day massage targeting neck, shoulder and skull tension."
+        },
+        {
+          name: "You're a Leg-end",
+          duration: "30 min", price: "₹1,250",
+          desc: "Feet and calves treatment for tired, aching legs."
+        },
+        {
+          name: "Start Off On The Right Foot",
+          duration: "30 min", price: "₹1,050",
+          desc: "Foot reflexology combined with a soothing massage."
+        },
+        {
+          name: "Barber Head Massage",
+          duration: "30 min", price: "₹850",
+          desc: "Tension and muscle relaxation for the ultimate de-stress."
+        },
+      ],
+      "Deep Treatments": [
+        {
+          name: "Hair and Skin Spa",
+          duration: "60 min", price: "₹3,450",
+          desc: "Exclusive hydration and renewal service for hair and skin."
+        },
+        {
+          name: "Cysteine",
+          duration: "120 min", price: "₹5,900",
+          desc: "Frizz reduction treatment lasting weeks to months."
+        },
+        {
+          name: "Keratin",
+          duration: "60 min", price: "₹3,500",
+          desc: "Hair strengthening and fortification for smooth, shiny locks."
+        },
+        {
+          name: "Dry Scalp Treatment",
+          duration: "35 min", price: "₹1,750",
+          desc: "Dandruff solution with results lasting 2–3 months."
+        },
+        {
+          name: "Hair Spa",
+          duration: "30 min", price: "₹1,000",
+          desc: "Protein treatment for enhanced shine and reduced frizz."
+        },
+        {
+          name: "Blackhead (Soft-)Massacre",
+          duration: "30 min", price: "₹1,650",
+          desc: "T-zone blackhead and whitehead removal for clearer skin."
+        },
+      ],
+      "Quick Fixes": [
+        {
+          name: "Nose Wax",
+          duration: "20 min", price: "₹600",
+          desc: "Minimal discomfort nose hair removal for a cleaner look."
+        },
+        {
+          name: "Eyebrow Threading",
+          duration: "15 min", price: "₹350",
+          desc: "Stray hair cleanup for sharper, cleaner brows."
+        },
       ],
     }
   },
@@ -170,8 +372,8 @@ function renderVenues(filtered = VENUES) {
   }
   grid.innerHTML = filtered.map(v => `
     <div class="venue-card" onclick="openBooking(${v.id})">
-      <div class="venue-img" style="background:linear-gradient(135deg,${v.color}22,${v.color}44)">
-        <span style="font-size:3.5rem">${v.emoji}</span>
+      <div class="venue-img">
+        <img src="${v.img}" alt="${v.name}" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" />
       </div>
       <div class="venue-body">
         <div class="venue-header">
@@ -181,7 +383,6 @@ function renderVenues(filtered = VENUES) {
             ${favorites.has(v.id)?'❤️':'🤍'}
           </button>
         </div>
-        <div class="venue-loc">📍 ${v.address}</div>
         <div class="venue-meta">
           <span class="venue-rating">⭐ ${v.rating} <span>(${v.reviews} reviews)</span></span>
           <span class="venue-price">${v.price}</span>
@@ -199,7 +400,7 @@ function renderVenues(filtered = VENUES) {
 function filterVenues(cat, btn) {
   document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
   btn.classList.add('active');
-  const filtered = cat === 'all' ? VENUES : VENUES.filter(v => v.category.includes(cat) || v.category.includes('all'));
+  const filtered = cat === 'all' ? VENUES : VENUES.filter(v => v.category.includes(cat));
   renderVenues(filtered);
 }
 
@@ -262,7 +463,6 @@ function openBooking(id) {
   currentVenue = VENUES.find(v => v.id === id);
   selectedService = null; selectedDate = null; selectedTime = null;
 
-  // Populate sidebar
   document.getElementById('bf-name').textContent = currentVenue.name;
   document.getElementById('bf-address').textContent = '📍 ' + currentVenue.address;
   document.getElementById('bf-rating').textContent = `⭐ ${currentVenue.rating} · ${currentVenue.reviews} reviews`;
@@ -271,17 +471,16 @@ function openBooking(id) {
   document.getElementById('bf-selected-time').style.display = 'none';
   document.getElementById('bf-total').style.display = 'none';
 
-  // Populate services
   const cats = document.getElementById('service-cats');
   cats.innerHTML = Object.entries(currentVenue.services).map(([cat, items]) => `
     <div>
       <div class="service-cat-name">${cat}</div>
       <div class="service-list">
-        ${items.map((s,i) => `
+        ${items.map(s => `
           <div class="service-item" onclick="selectService('${escHtml(s.name)}','${s.duration}','${s.price}',this)">
             <div class="si-info">
               <strong>${s.name}</strong>
-              <small>⏱ ${s.duration}</small>
+              <small>⏱ ${s.duration}${s.desc ? ' · ' + s.desc : ''}</small>
             </div>
             <span class="si-price">${s.price}</span>
           </div>
@@ -290,7 +489,6 @@ function openBooking(id) {
     </div>
   `).join('');
 
-  // Reset steps
   goToStep('step-services');
   openModal('booking-modal');
 }
@@ -346,7 +544,7 @@ function buildTimeSlots() {
   const times = ['09:00','09:30','10:00','10:30','11:00','11:30','12:00','12:30',
                   '13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30',
                   '17:00','17:30','18:00','18:30'];
-  const unavailable = new Set([2,5,8,11,14]); // random unavailable
+  const unavailable = new Set([2,5,8,11,14]);
   slots.innerHTML = times.map((t,i) => `
     <div class="time-slot ${unavailable.has(i)?'unavailable':''}"
       ${unavailable.has(i) ? '' : `onclick="selectTime(this,'${t}')"`}>${t}</div>
@@ -368,7 +566,6 @@ function selectTime(el, time) {
 function goToStep(stepId) {
   document.querySelectorAll('.bf-step').forEach(s => s.classList.remove('active'));
   document.getElementById(stepId).classList.add('active');
-
   if (stepId === 'step-confirm') buildConfirmSummary();
 }
 

@@ -74,12 +74,12 @@
     </div>
 
     <div class="hero-tags">
-      <span onclick="quickSearch('Haircut')">Haircut</span>
+      <span onclick="quickSearch('Haircut 007')">Haircut 007</span>
+      <span onclick="quickSearch('Beard Styling')">Beard Styling</span>
+      <span onclick="quickSearch('Clean Shave')">Clean Shave</span>
+      <span onclick="quickSearch('Hydrating Facial')">Hydrating Facial</span>
       <span onclick="quickSearch('Massage')">Massage</span>
-      <span onclick="quickSearch('Manicure')">Manicure</span>
-      <span onclick="quickSearch('Facial')">Facial</span>
-      <span onclick="quickSearch('Eyebrows')">Eyebrows</span>
-      <span onclick="quickSearch('Waxing')">Waxing</span>
+      <span onclick="quickSearch('Nail Nirvana')">Nail Nirvana</span>
     </div>
   </div>
 
@@ -129,36 +129,48 @@
     <h2 class="section-title">What are you looking for?</h2>
     <div class="categories-grid">
       <div class="cat-card" onclick="filterByCategory('Hair')">
-        <div class="cat-icon" style="background:#FFF3E0"><span>✂️</span></div>
+        <div class="cat-icon" style="background:#f5f5f5">
+          <img src="https://thelairman.com/wp-content/uploads/2025/04/Haircut-007-min.webp" alt="Hair" />
+        </div>
         <p>Hair</p>
       </div>
+      <div class="cat-card" onclick="filterByCategory('Beard')">
+        <div class="cat-icon" style="background:#f5f5f5">
+          <img src="https://thelairman.com/wp-content/uploads/2025/04/Beard-Styling-min.webp" alt="Beard" />
+        </div>
+        <p>Beard</p>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('Shave')">
+        <div class="cat-icon" style="background:#f5f5f5">
+          <img src="https://thelairman.com/wp-content/uploads/2025/04/All-Out-Clean-Shave-min.webp" alt="Shave" />
+        </div>
+        <p>Shave</p>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('Skin')">
+        <div class="cat-icon" style="background:#f5f5f5">
+          <img src="https://thelairman.com/wp-content/uploads/2025/04/Hydrating-Facial-min.webp" alt="Skin" />
+        </div>
+        <p>Skin</p>
+      </div>
       <div class="cat-card" onclick="filterByCategory('Nails')">
-        <div class="cat-icon" style="background:#FCE4EC"><span>💅</span></div>
+        <div class="cat-icon" style="background:#f5f5f5">
+          <img src="https://thelairman.com/wp-content/uploads/2025/04/Toe-Detailing-min.webp" alt="Nails" />
+        </div>
         <p>Nails</p>
       </div>
       <div class="cat-card" onclick="filterByCategory('Massage')">
-        <div class="cat-icon" style="background:#E8F5E9"><span>🤲</span></div>
+        <div class="cat-icon" style="background:#f5f5f5">
+          <img src="https://thelairman.com/wp-content/uploads/2025/04/Neck-Deep-in-Trouble-min.webp" alt="Massage" />
+        </div>
         <p>Massage</p>
       </div>
-      <div class="cat-card" onclick="filterByCategory('Facial')">
-        <div class="cat-icon" style="background:#E3F2FD"><span>🧖</span></div>
-        <p>Facials &amp; Skin</p>
+      <div class="cat-card" onclick="filterByCategory('Deep')">
+        <div class="cat-icon" style="background:#f0f4ff"><span style="font-size:1.6rem">💆</span></div>
+        <p>Deep Treatments</p>
       </div>
-      <div class="cat-card" onclick="filterByCategory('Brows')">
-        <div class="cat-icon" style="background:#F3E5F5"><span>🪮</span></div>
-        <p>Brows &amp; Lashes</p>
-      </div>
-      <div class="cat-card" onclick="filterByCategory('Barber')">
-        <div class="cat-icon" style="background:#E0F7FA"><span>🪒</span></div>
-        <p>Barbering</p>
-      </div>
-      <div class="cat-card" onclick="filterByCategory('Spa')">
-        <div class="cat-icon" style="background:#F1F8E9"><span>🛁</span></div>
-        <p>Spas</p>
-      </div>
-      <div class="cat-card" onclick="filterByCategory('Tattoo')">
-        <div class="cat-icon" style="background:#FFFDE7"><span>🎨</span></div>
-        <p>Tattoo &amp; Piercing</p>
+      <div class="cat-card" onclick="filterByCategory('Quick')">
+        <div class="cat-icon" style="background:#fff8f0"><span style="font-size:1.6rem">⚡</span></div>
+        <p>Quick Fixes</p>
       </div>
     </div>
   </div>
@@ -172,10 +184,12 @@
       <div class="filter-pills" id="filter-pills">
         <button class="pill active" onclick="filterVenues('all', this)">All</button>
         <button class="pill" onclick="filterVenues('hair', this)">Hair</button>
+        <button class="pill" onclick="filterVenues('beard', this)">Beard</button>
+        <button class="pill" onclick="filterVenues('skin', this)">Skin</button>
         <button class="pill" onclick="filterVenues('nails', this)">Nails</button>
         <button class="pill" onclick="filterVenues('massage', this)">Massage</button>
-        <button class="pill" onclick="filterVenues('facial', this)">Facial</button>
-        <button class="pill" onclick="filterVenues('spa', this)">Spa</button>
+        <button class="pill" onclick="filterVenues('deep', this)">Deep Treatments</button>
+        <button class="pill" onclick="filterVenues('quick', this)">Quick Fixes</button>
       </div>
     </div>
 

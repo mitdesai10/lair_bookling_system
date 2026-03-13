@@ -305,6 +305,10 @@ img { max-width: 100%; display: block; }
 .cat-icon {
   width: 56px; height: 56px; border-radius: 16px;
   display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+  overflow: hidden;
+}
+.cat-icon img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
 }
 .cat-card p { font-size: 0.78rem; font-weight: 600; color: var(--text); text-align: center; }
 
